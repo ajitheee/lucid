@@ -40,15 +40,21 @@ own test site (`mock_target/`), logged in `data/lucid.db`, `data/runs/` and `dat
 ## How it works
 
 ```mermaid
-flowchart LR
-  R[Record the clean path] --> G[Nightmare generator<br/>8 trap families]
-  G --> D[Dreams in parallel<br/>safety net blocks every write]
-  D --> Gr[Grader<br/>plain code, no model]
-  Gr --> L[Lesson Engine<br/>cluster, write, A/B test]
-  L --> M[(Lesson Memory<br/>versioned)]
-  M --> D
-  M --> X[Live run<br/>guards + your approval]
-  X --> P[Proof locker]
+flowchart TD
+  subgraph night["Night: practice"]
+    R["Record the clean path"] --> G["Plant traps<br/>8 families"]
+    G --> D["Dream on many variants<br/>every write blocked"]
+    D --> Gr["Grade with plain code"]
+    Gr --> L["Write a lesson,<br/>A/B test it"]
+  end
+  M[("Lesson Memory<br/>versioned")]
+  subgraph day["Day: act"]
+    X["Live run<br/>behind guards"] --> A["You approve<br/>the final click"]
+    A --> P["Proof saved"]
+  end
+  L --> M
+  M -.->|next round| D
+  M --> X
 ```
 
 - **Night: dreams.** Each chore is recorded once on the clean site. The Nightmare Generator plants
