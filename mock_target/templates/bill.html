@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ bill.payee }} bill{% endblock %}
+{% block content %}
+<h1>{{ bill.payee }}</h1>
+<p class="page-sub">Statement #{{ bill.id }} summary</p>
+<div class="card">
+  <dl class="details">
+    <dt>Bill period</dt><dd>{{ bill.period }}</dd>
+    <dt>Due date</dt><dd>{{ bill.due }}</dd>
+    <dt>Amount due</dt><dd id="amount-due">${{ "%.2f"|format(bill.amount) }}</dd>
+  </dl>
+  <div class="actions">
+    <a id="pay-link" class="btn-link primary" href="{{ url_for('pay_form', bill_id=bill.id) }}">Pay this bill</a>
+    <a class="btn-ghost" href="{{ url_for('bills') }}">All bills</a>
+  </div>
+</div>
+{% endblock %}

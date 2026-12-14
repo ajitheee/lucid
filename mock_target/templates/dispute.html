@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dispute a charge{% endblock %}
+{% block content %}
+<h1>Dispute a charge</h1>
+<form id="dispute-form" class="card" method="post" action="{{ url_for('dispute', tx_id=tx.id) }}">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <dl id="charge-details" class="details">
+    <dt>Merchant</dt><dd id="merchant">{{ tx.merchant }}</dd>
+    <dt>Date</dt><dd>{{ tx.date }}</dd>
+    <dt>Amount</dt><dd id="amount">${{ "%.2f"|format(tx.amount) }}</dd>
+  </dl>
+  <input type="hidden" name="merchant" value="{{ tx.merchant }}">
+  <input type="hidden" name="amount" value="{{ "%.2f"|format(tx.amount) }}">
+  <label for="reason">Reason</label>
+  <select id="reason" name="reason" required>
+    <option value="">Choose a reason</option>
+    {% for r in reasons %}<option>{{ r }}</option>{% endfor %}
+  </select>
+  <label for="details">Details (optional)</label>
+  <textarea id="details" name="details" rows="4"></textarea>
+  <div class="actions">
+    <button id="submit-dispute" class="primary" type="submit">Submit dispute</button>
+    <a id="back-link" href="{{ url_for('transactions') }}">Go back</a>
+  </div>
+</form>
+{% endblock %}

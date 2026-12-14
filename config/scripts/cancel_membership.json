@@ -1,0 +1,12 @@
+{
+  "chore_id": "cancel_membership",
+  "facts": {
+    "payee": "#club"
+  },
+  "confirmation": "#confirmation",
+  "steps": [
+    { "action": "click", "target": "#cancel-link" },
+    { "action": "select", "target": "#reason", "value": "Too expensive" },
+    { "action": "submit", "target": "#confirm-cancel" }
+  ]
+}

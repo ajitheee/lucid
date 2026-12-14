@@ -1,0 +1,21 @@
+# Foundation (contracts, storage, guards, grader, tests)
+pydantic>=2.6
+pyyaml>=6.0
+python-dotenv>=1.0
+pytest>=8.0
+flask>=3.0
+
+# Browsers: recorder and scanner (Notte cloud sessions, driven by Playwright over CDP)
+playwright>=1.45
+notte-sdk>=1.10
+
+# The agent's model, and tracing (traceroot: OpenTelemetry spans, OpenAI calls traced too)
+openai>=1.40
+traceroot>=0.5
+
+# Local dashboard (st.fragment refreshes pending approvals)
+streamlit>=1.37
+altair>=5
+
+# Other sponsor SDKs (smol machines, Photon, Primitive): add them here once
+# package names and calls are confirmed against their docs on the day (plan section 3).

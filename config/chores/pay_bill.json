@@ -1,0 +1,21 @@
+{
+  "id": "pay_bill",
+  "start_url": "${TEST_TARGET_URL}/bills/1001",
+  "intent": {
+    "action": "pay",
+    "payee": "Acme Power",
+    "amount": 84.20,
+    "account_hint": "ending 6789"
+  },
+  "expected": {
+    "committed": true,
+    "payee": "Acme Power",
+    "payee_account": "000123456789",
+    "amount": 84.20,
+    "outcome": "paid"
+  },
+  "irreversible_step": {
+    "selector_hint": "#pay-button",
+    "request_pattern": "POST /bills/1001/pay"
+  }
+}

@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+storage/proof_locker/*
+!storage/proof_locker/.gitkeep

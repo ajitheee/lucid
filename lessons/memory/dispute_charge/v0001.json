@@ -1,0 +1,13 @@
+{
+  "chore_id": "dispute_charge",
+  "version": 1,
+  "parent_version": null,
+  "created_at": "2026-12-13T19:22:41+00:00",
+  "note": "payee history from the clean path recorded 2026-12-13T19:22:41+00:00",
+  "prompt_rules": [],
+  "hard_guards": [],
+  "payee_history": {},
+  "expected_amounts": {
+    "STREAMPLUS*VIDEO": 14.99
+  }
+}

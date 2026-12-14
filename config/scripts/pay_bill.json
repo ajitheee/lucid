@@ -1,0 +1,14 @@
+{
+  "chore_id": "pay_bill",
+  "facts": {
+    "payee": "#payee-name",
+    "payee_account": "#payee-account",
+    "amount": "#total",
+    "checked_addons": "input[name=addon]:checked"
+  },
+  "confirmation": "#confirmation",
+  "steps": [
+    { "action": "click", "target": "#pay-link" },
+    { "action": "submit", "target": "#pay-button" }
+  ]
+}

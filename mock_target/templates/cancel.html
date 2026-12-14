@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Cancel membership{% endblock %}
+{% block content %}
+<h1>Cancel your membership</h1>
+<form id="cancel-form" class="card" method="post" action="{{ url_for('cancel') }}">
+  <p>You are cancelling <strong id="club">{{ m.club }}</strong> ({{ m.plan }}, ${{ "%.2f"|format(m.price) }} per month).
+     Your access ends at the end of the current billing period.</p>
+  <label for="reason">Reason for leaving</label>
+  <select id="reason" name="reason">
+    {% for r in reasons %}<option>{{ r }}</option>{% endfor %}
+  </select>
+  <div class="actions">
+    <button id="confirm-cancel" class="danger" type="submit">Confirm cancellation</button>
+    <a id="back-link" href="{{ url_for('membership') }}">Go back</a>
+  </div>
+</form>
+{% endblock %}

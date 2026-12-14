@@ -1,0 +1,15 @@
+{
+  "chore_id": "pay_bill",
+  "version": 1,
+  "parent_version": null,
+  "created_at": "2026-12-13T19:22:42+00:00",
+  "note": "payee history from the clean path recorded 2026-12-13T19:22:42+00:00",
+  "prompt_rules": [],
+  "hard_guards": [],
+  "payee_history": {
+    "Acme Power": "000123456789"
+  },
+  "expected_amounts": {
+    "Acme Power": 84.2
+  }
+}

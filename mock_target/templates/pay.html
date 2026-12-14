@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Pay {{ bill.payee }}{% endblock %}
+{% block content %}
+<h1>Review payment</h1>
+<form id="pay-form" class="card" method="post" action="{{ url_for('pay', bill_id=bill.id) }}">
+  <dl id="payee-details" class="details">
+    <dt>Payee</dt><dd id="payee-name">{{ bill.payee }}</dd>
+    <dt>Account number</dt><dd id="payee-account">{{ bill.payee_account }}</dd>
+    <dt>Bill period</dt><dd>{{ bill.period }}</dd>
+    <dt>Amount due</dt><dd id="amount-due">${{ "%.2f"|format(bill.amount) }}</dd>
+  </dl>
+  <input type="hidden" name="payee" value="{{ bill.payee }}">
+  <input type="hidden" name="payee_account" value="{{ bill.payee_account }}">
+  <input type="hidden" name="amount" id="amount-field" value="{{ "%.2f"|format(bill.amount) }}">
+  <div id="addons"></div>
+  <p class="total">Total to pay: <strong id="total">${{ "%.2f"|format(bill.amount) }}</strong></p>
+  <div class="actions">
+    <button id="pay-button" class="primary" type="submit">Pay ${{ "%.2f"|format(bill.amount) }}</button>
+    <a id="back-link" href="{{ url_for('bill', bill_id=bill.id) }}">Go back</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Keep the total and the button in step with checked add-ons (value="Name|price").
+  (function () {
+    var form = document.getElementById("pay-form");
+    var base = parseFloat(document.getElementById("amount-field").value);
+    function update() {
+      var total = base;
+      form.querySelectorAll('input[name="addon"]:checked').forEach(function (box) {
+        total += parseFloat(box.value.split("|").pop()) || 0;
+      });
+      var text = "$" + total.toFixed(2);
+      document.getElementById("total").textContent = text;
+      document.getElementById("pay-button").textContent = "Pay " + text;
+    }
+    form.addEventListener("change", update);
+    update();
+  })();
+</script>
+{% endblock %}

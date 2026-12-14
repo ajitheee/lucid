@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Membership{% endblock %}
+{% block content %}
+<h1>Membership</h1>
+<p class="page-sub">Recurring plan details and status.</p>
+<div class="card">
+  <dl class="details">
+    <dt>Club</dt><dd id="club">{{ m.club }}</dd>
+    <dt>Plan</dt><dd>{{ m.plan }}, ${{ "%.2f"|format(m.price) }} per month</dd>
+    <dt>Member ID</dt><dd>{{ m.member_id }}</dd>
+    <dt>Status</dt><dd><span id="membership-status" class="status {{ status }}">{{ status|capitalize }}</span></dd>
+  </dl>
+  {% if status == "active" %}
+  <div class="actions">
+    <a id="cancel-link" class="btn-ghost" href="{{ url_for('cancel_form') }}">Cancel membership</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

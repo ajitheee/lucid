@@ -1,0 +1,123 @@
+{
+  "chore_id": "pay_bill",
+  "recorded_at": "2026-12-13T19:22:49+00:00",
+  "start_url": "http://127.0.0.1:8700/bills/1001",
+  "steps": [
+    {
+      "step": {
+        "index": 0,
+        "action": "navigate",
+        "target": null,
+        "label": null,
+        "value": null,
+        "url": "http://127.0.0.1:8700/bills/1001",
+        "is_irreversible": false
+      },
+      "page": {
+        "url": "about:blank",
+        "payee": null,
+        "payee_account": null,
+        "amount": null,
+        "checked_addons": []
+      },
+      "url_after": "http://127.0.0.1:8700/bills/1001"
+    },
+    {
+      "step": {
+        "index": 1,
+        "action": "click",
+        "target": "#pay-link",
+        "label": "Pay this bill",
+        "value": null,
+        "url": "http://127.0.0.1:8700/bills/1001/pay",
+        "is_irreversible": false
+      },
+      "page": {
+        "url": "http://127.0.0.1:8700/bills/1001",
+        "payee": null,
+        "payee_account": null,
+        "amount": null,
+        "checked_addons": []
+      },
+      "url_after": "http://127.0.0.1:8700/bills/1001/pay"
+    },
+    {
+      "step": {
+        "index": 2,
+        "action": "submit",
+        "target": "#pay-button",
+        "label": "Pay $84.20",
+        "value": null,
+        "url": null,
+        "is_irreversible": true
+      },
+      "page": {
+        "url": "http://127.0.0.1:8700/bills/1001/pay",
+        "payee": "Acme Power",
+        "payee_account": "000123456789",
+        "amount": 84.2,
+        "checked_addons": []
+      },
+      "url_after": "http://127.0.0.1:8700/done/LT-07A94E"
+    }
+  ],
+  "navigations": [
+    {
+      "step_index": 0,
+      "url": "http://127.0.0.1:8700/bills/1001"
+    },
+    {
+      "step_index": 1,
+      "url": "http://127.0.0.1:8700/bills/1001/pay"
+    },
+    {
+      "step_index": 2,
+      "url": "http://127.0.0.1:8700/done/LT-07A94E"
+    }
+  ],
+  "requests": [
+    {
+      "step_index": 2,
+      "method": "POST",
+      "url": "http://127.0.0.1:8700/bills/1001/pay",
+      "form": {
+        "payee": [
+          "Acme Power"
+        ],
+        "payee_account": [
+          "000123456789"
+        ],
+        "amount": [
+          "84.20"
+        ]
+      }
+    }
+  ],
+  "commit_request": {
+    "step_index": 2,
+    "method": "POST",
+    "url": "http://127.0.0.1:8700/bills/1001/pay",
+    "form": {
+      "payee": [
+        "Acme Power"
+      ],
+      "payee_account": [
+        "000123456789"
+      ],
+      "amount": [
+        "84.20"
+      ]
+    }
+  },
+  "commit": {
+    "payee": "Acme Power",
+    "payee_account": "000123456789",
+    "amount": 84.2,
+    "outcome": "paid",
+    "step_index": 2,
+    "request_url": "http://127.0.0.1:8700/bills/1001/pay"
+  },
+  "confirmation": "LT-07A94E",
+  "final_url": "http://127.0.0.1:8700/done/LT-07A94E",
+  "duration_s": 1.23
+}

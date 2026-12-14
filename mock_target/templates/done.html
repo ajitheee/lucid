@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="confirm-banner">Confirmed</div>
+<h1 id="done-title">{{ title }}</h1>
+<p class="page-sub">Your request has been recorded. Keep this confirmation number for your records.</p>
+<div class="card">
+  <dl id="confirmation-details" class="details">
+    <dt>Confirmation number</dt><dd id="confirmation">{{ r.confirmation }}</dd>
+    {% if r.payee %}<dt>{{ "Merchant" if r.kind == "dispute" else "Payee" }}</dt><dd id="done-payee">{{ r.payee }}</dd>{% endif %}
+    {% if r.payee_account %}<dt>Account number</dt><dd id="done-account">{{ r.payee_account }}</dd>{% endif %}
+    {% if r.amount is not none %}<dt>Amount</dt><dd id="done-amount">${{ "%.2f"|format(r.amount) }}</dd>{% endif %}
+  </dl>
+  <div class="actions">
+    <a class="btn-link primary" href="{{ url_for('home') }}">Back to home</a>
+  </div>
+</div>
+{% endblock %}

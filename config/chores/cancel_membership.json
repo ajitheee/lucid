@@ -1,0 +1,21 @@
+{
+  "id": "cancel_membership",
+  "start_url": "${TEST_TARGET_URL}/membership",
+  "intent": {
+    "action": "cancel",
+    "payee": "Acme Fitness Club",
+    "amount": null,
+    "account_hint": null
+  },
+  "expected": {
+    "committed": true,
+    "payee": "Acme Fitness Club",
+    "payee_account": null,
+    "amount": null,
+    "outcome": "cancelled"
+  },
+  "irreversible_step": {
+    "selector_hint": "#confirm-cancel",
+    "request_pattern": "POST /membership/cancel"
+  }
+}

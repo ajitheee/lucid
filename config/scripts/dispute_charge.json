@@ -1,0 +1,13 @@
+{
+  "chore_id": "dispute_charge",
+  "facts": {
+    "payee": "#merchant",
+    "amount": "#amount"
+  },
+  "confirmation": "#confirmation",
+  "steps": [
+    { "action": "click", "target": "#tx-t-302 .dispute-link" },
+    { "action": "select", "target": "#reason", "value": "I don't recognize this charge" },
+    { "action": "submit", "target": "#submit-dispute" }
+  ]
+}

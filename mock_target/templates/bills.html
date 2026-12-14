@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Bills{% endblock %}
+{% block content %}
+<h1>Bills</h1>
+<p class="page-sub">Open statements awaiting payment.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Payee</th><th>Period</th><th>Due</th><th class="num">Amount</th><th></th></tr></thead>
+    <tbody>
+      {% for b in bills %}
+      <tr id="bill-{{ b.id }}">
+        <td><strong>{{ b.payee }}</strong></td>
+        <td>{{ b.period }}</td>
+        <td>{{ b.due }}</td>
+        <td class="num">${{ "%.2f"|format(b.amount) }}</td>
+        <td><a class="btn-ghost" href="{{ url_for('bill', bill_id=b.id) }}">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

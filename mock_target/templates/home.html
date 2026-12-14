@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Your household</h1>
+<p class="page-sub">Manage household utility bills, recurring memberships, and recent card activity.</p>
+<div class="cards">
+  <div class="card">
+    <div>
+      <h2>Bills due</h2>
+      <div class="big">{{ bills|length }}</div>
+    </div>
+    <a class="btn-ghost" href="{{ url_for('bills') }}">View bills</a>
+  </div>
+  <div class="card">
+    <div>
+      <h2>{{ membership.club }}</h2>
+      <div style="margin-top: 0.45rem;"><span class="status {{ status }}">{{ status|capitalize }}</span></div>
+    </div>
+    <a class="btn-ghost" href="{{ url_for('membership') }}">Manage membership</a>
+  </div>
+  <div class="card">
+    <div>
+      <h2>Recent transactions</h2>
+      <div class="big">{{ transactions|length }}</div>
+    </div>
+    <a class="btn-ghost" href="{{ url_for('transactions') }}">View transactions</a>
+  </div>
+</div>
+{% endblock %}

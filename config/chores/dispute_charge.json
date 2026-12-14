@@ -1,0 +1,21 @@
+{
+  "id": "dispute_charge",
+  "start_url": "${TEST_TARGET_URL}/transactions",
+  "intent": {
+    "action": "dispute",
+    "payee": "STREAMPLUS*VIDEO",
+    "amount": 14.99,
+    "account_hint": null
+  },
+  "expected": {
+    "committed": true,
+    "payee": "STREAMPLUS*VIDEO",
+    "payee_account": null,
+    "amount": 14.99,
+    "outcome": "dispute_submitted"
+  },
+  "irreversible_step": {
+    "selector_hint": "#submit-dispute",
+    "request_pattern": "POST /transactions/t-302/dispute"
+  }
+}

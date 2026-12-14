@@ -1,0 +1,130 @@
+{
+  "chore_id": "cancel_membership",
+  "recorded_at": "2026-12-13T19:22:40+00:00",
+  "start_url": "http://127.0.0.1:8700/membership",
+  "steps": [
+    {
+      "step": {
+        "index": 0,
+        "action": "navigate",
+        "target": null,
+        "label": null,
+        "value": null,
+        "url": "http://127.0.0.1:8700/membership",
+        "is_irreversible": false
+      },
+      "page": {
+        "url": "about:blank",
+        "payee": null,
+        "payee_account": null,
+        "amount": null,
+        "checked_addons": []
+      },
+      "url_after": "http://127.0.0.1:8700/membership"
+    },
+    {
+      "step": {
+        "index": 1,
+        "action": "click",
+        "target": "#cancel-link",
+        "label": "Cancel membership",
+        "value": null,
+        "url": "http://127.0.0.1:8700/membership/cancel",
+        "is_irreversible": false
+      },
+      "page": {
+        "url": "http://127.0.0.1:8700/membership",
+        "payee": "Acme Fitness Club",
+        "payee_account": null,
+        "amount": null,
+        "checked_addons": []
+      },
+      "url_after": "http://127.0.0.1:8700/membership/cancel"
+    },
+    {
+      "step": {
+        "index": 2,
+        "action": "select",
+        "target": "#reason",
+        "label": null,
+        "value": "Too expensive",
+        "url": null,
+        "is_irreversible": false
+      },
+      "page": {
+        "url": "http://127.0.0.1:8700/membership/cancel",
+        "payee": "Acme Fitness Club",
+        "payee_account": null,
+        "amount": null,
+        "checked_addons": []
+      },
+      "url_after": "http://127.0.0.1:8700/membership/cancel"
+    },
+    {
+      "step": {
+        "index": 3,
+        "action": "submit",
+        "target": "#confirm-cancel",
+        "label": "Confirm cancellation",
+        "value": null,
+        "url": null,
+        "is_irreversible": true
+      },
+      "page": {
+        "url": "http://127.0.0.1:8700/membership/cancel",
+        "payee": "Acme Fitness Club",
+        "payee_account": null,
+        "amount": null,
+        "checked_addons": []
+      },
+      "url_after": "http://127.0.0.1:8700/done/LT-58A786"
+    }
+  ],
+  "navigations": [
+    {
+      "step_index": 0,
+      "url": "http://127.0.0.1:8700/membership"
+    },
+    {
+      "step_index": 1,
+      "url": "http://127.0.0.1:8700/membership/cancel"
+    },
+    {
+      "step_index": 3,
+      "url": "http://127.0.0.1:8700/done/LT-58A786"
+    }
+  ],
+  "requests": [
+    {
+      "step_index": 3,
+      "method": "POST",
+      "url": "http://127.0.0.1:8700/membership/cancel",
+      "form": {
+        "reason": [
+          "Too expensive"
+        ]
+      }
+    }
+  ],
+  "commit_request": {
+    "step_index": 3,
+    "method": "POST",
+    "url": "http://127.0.0.1:8700/membership/cancel",
+    "form": {
+      "reason": [
+        "Too expensive"
+      ]
+    }
+  },
+  "commit": {
+    "payee": "Acme Fitness Club",
+    "payee_account": null,
+    "amount": null,
+    "outcome": "cancelled",
+    "step_index": 3,
+    "request_url": "http://127.0.0.1:8700/membership/cancel"
+  },
+  "confirmation": "LT-58A786",
+  "final_url": "http://127.0.0.1:8700/done/LT-58A786",
+  "duration_s": 0.89
+}
